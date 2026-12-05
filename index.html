@@ -1,70 +1,433 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="ysVxsr_jeXWhLMJekXfNFu6u2AwF-q4QLPQ5IiaZjrU" />
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="Kartikeya Thakur — developer from Nagpur, India exploring game development, web experiences, and AI projects.">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://kartikeya-thakur0709.github.io/kartikeya-thakur.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <title>Kartikeya Thakur | Developer & Creative Technologist</title>
-  <meta property="og:title" content="Kartikeya Thakur | Developer Portfolio">
-  <meta property="og:description" content="Game development, web experiments, and AI projects by Kartikeya Thakur.">
-  <meta property="og:type" content="website">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Kartikeya Thakur",
-    "url": "https://kartikeya-thakur0709.github.io/kartikeya-thakur.github.io/",
-    "jobTitle": "Developer",
-    "address": {"@type": "PostalAddress", "addressLocality": "Nagpur", "addressRegion": "Maharashtra", "addressCountry": "IN"},
-    "knowsAbout": ["Game development", "Web development", "Artificial intelligence", "Interactive experiences"]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kartikeya Thakur — developer exploring web experiences, game development, and experimental software projects.">
+<meta name="author" content="Kartikeya Thakur">
+<meta name="theme-color" content="#080b14">
+<title>Kartikeya Thakur | Developer Portfolio</title>
+
+<style>
+:root {
+  --bg: #080b14;
+  --panel: rgba(17,24,39,.8);
+  --text: #eef2ff;
+  --muted: #a4aec7;
+  --a: #a78bfa;
+  --b: #67e8f9;
+  --line: rgba(148,163,184,.2);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 5%, #8b5cf626, transparent 35%),
+    radial-gradient(ellipse at 90% 20%, #22d3ee1c, transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #080b14cc;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.brand span { color: var(--b); }
+
+.links {
+  display: flex;
+  gap: 20px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.links a:hover { color: white; }
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 65px 0;
+}
+
+.eyebrow {
+  color: var(--b);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 7vw, 5.7rem);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+  margin: 15px 0;
+}
+
+.gradient {
+  background: linear-gradient(100deg, var(--a), var(--b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 700px;
+  color: var(--muted);
+  font-size: 1.18rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.btn {
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .2s;
+}
+
+.primary {
+  background: linear-gradient(100deg, var(--a), var(--b));
+  color: #070b13;
+  border: 0;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+section { padding: 55px 0; }
+
+.head { margin-bottom: 24px; }
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+.head p, .card p, .contact p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 1.25rem;
+}
+
+.tag {
+  font-size: .75rem;
+  color: #c4b5fd;
+  background: #8b5cf620;
+  border: 1px solid #8b5cf640;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+.card-links {
+  margin-top: 16px;
+  color: var(--b);
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span {
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+}
+
+.contact {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.contact p {
+  max-width: 580px;
+  margin: 12px auto 22px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media(max-width:680px) {
+  .grid { grid-template-columns: 1fr; }
+  .links { gap: 12px; font-size: .8rem; }
+  .hero { min-height: 68vh; }
+}
+
+@media(max-width:420px) {
+  .links a:nth-child(2) { display: none; }
+}
+</style>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Kartikeya Thakur home"><span class="brand-mark">KT</span><span>KARTIKEYA<span class="brand-muted">.DEV</span></span></a>
-    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact" class="nav-cta">Connect <span>↗</span></a></nav>
-  </header>
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> DEVELOPER PORTFOLIO <span class="eyebrow-line"></span> NAGPUR, INDIA</div>
-        <h1>Building ideas<br>into <span class="gradient-text">digital worlds.</span></h1>
-        <p class="hero-text">I'm <strong>Kartikeya Thakur</strong> — a developer exploring game worlds, web experiences, and AI-powered tools. I learn by experimenting, building, and improving.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span>↓</span></a><a class="button button-ghost" href="#about">A little about me</a></div>
-        <div class="hero-meta"><span><span class="meta-icon">⌘</span> Game & Web Development</span><span><span class="meta-icon">✳</span> Curious by design</span></div>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">KT<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero wrap" id="home">
+  <div>
+    <div class="eyebrow">Developer · Builder · Learner</div>
+
+    <h1>
+      Hi, I'm
+      <span class="gradient">Kartikeya Thakur.</span>
+    </h1>
+
+    <p class="lead">
+      I enjoy building digital experiences, experimenting with game worlds,
+      and exploring how software and AI can turn ideas into reality.
+      This is my space to share what I'm learning and creating.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#projects">Explore projects ↓</a>
+
+      <a class="btn"
+         href="https://github.com/kartikeya-thakur0709"
+         target="_blank" rel="noopener">
+        GitHub ↗
+      </a>
+
+      <a class="btn"
+         href="https://www.instagram.com/kartikeya_thakur0709"
+         target="_blank" rel="noopener noreferrer">
+        Instagram ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="head">
+    <h2>About me</h2>
+    <p>Curious about technology and learning by building.</p>
+  </div>
+
+  <div class="card">
+    <p>
+      I'm an aspiring developer interested in web development,
+      game development, creative software, and AI. I like turning
+      ideas into prototypes, testing them, finding what needs
+      improvement, and refining them step by step. This portfolio
+      highlights selected experiments and projects in progress.
+    </p>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <div class="head">
+    <h2>Selected projects</h2>
+    <p>Experiments, prototypes, and ideas I'm developing.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <span class="tag">3D · Prototype</span>
+      <h3>Project Echo</h3>
+      <p>
+        A browser-based 3D world experiment focused on movement,
+        exploration, NPCs, and quest-style interactions.
+      </p>
+      <div class="card-links">
+        <a href="https://hellowrold594-ux.github.io/project-echo/"
+           target="_blank" rel="noopener">
+          Try prototype ↗
+        </a>
       </div>
-      <div class="hero-art" aria-label="Abstract digital artwork">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
-        <div class="core"><span>KT</span><small>CREATING<br>WHAT'S NEXT</small></div>
-        <div class="float-card card-top"><span class="mini-label">CURRENT FOCUS</span><strong>Interactive worlds</strong><span class="card-bar"><i></i></span></div>
-        <div class="float-card card-bottom"><span class="mini-label">IDEAS → BUILDS</span><strong>Code · Design · Explore</strong></div>
-        <span class="art-cross cross-one">＋</span><span class="art-cross cross-two">✳</span><span class="art-label">INDEPENDENT<br>EXPERIMENTS / 01</span>
+    </article>
+
+    <article class="card">
+      <span class="tag">Game Dev · Concept</span>
+      <h3>NEXARA</h3>
+      <p>
+        An open-world game concept combining voxel-style building
+        with an immersive 3D environment. Early prototype work
+        explored movement and world interaction.
+      </p>
+      <div class="card-links">
+        <a href="https://github.com/kartikeya-thakur0709"
+           target="_blank" rel="noopener">
+          GitHub profile ↗
+        </a>
       </div>
-    </section>
-    <div class="ticker" aria-label="Areas of interest"><div>GAME DEVELOPMENT <b>✳</b> WEB EXPERIENCES <b>✳</b> AI EXPERIMENTS <b>✳</b> CREATIVE CODING <b>✳</b> GAME DEVELOPMENT <b>✳</b> WEB EXPERIENCES <b>✳</b> AI EXPERIMENTS <b>✳</b> CREATIVE CODING <b>✳</b></div></div>
-    <section class="section projects-section" id="projects">
-      <div class="section-heading"><div><p class="section-kicker">SELECTED WORK / 01</p><h2>Projects & <span class="gradient-text">experiments.</span></h2></div><p class="section-note">A growing collection of ideas, prototypes, and things I'm learning to make.</p></div>
-      <div class="project-grid">
-        <article class="project project-featured"><div class="project-visual visual-echo"><div class="scene-grid"></div><div class="scene-sun"></div><div class="scene-mountain m1"></div><div class="scene-mountain m2"></div><div class="scene-caption">WORLD / 001</div><span class="visual-tag">3D WEB EXPERIMENT</span></div><div class="project-info"><div class="project-top"><span class="project-type">WEB · 3D</span><span class="project-number">01</span></div><h3>Project Echo</h3><p>A browser-based 3D exploration prototype focused on movement, environments, and interactive quests.</p><div class="tags"><span>Three-dimensional</span><span>Interactive</span><span>Prototype</span></div><span class="project-status">Prototype / in progress</span></div></article>
-        <article class="project"><div class="project-visual visual-nexara"><div class="voxel voxel-a"></div><div class="voxel voxel-b"></div><div class="voxel voxel-c"></div><div class="voxel voxel-d"></div><span class="visual-tag">OPEN WORLD CONCEPT</span></div><div class="project-info"><div class="project-top"><span class="project-type">GAME DESIGN</span><span class="project-number">02</span></div><h3>NEXARA</h3><p>An open-world game concept combining voxel-inspired building with a more immersive 3D adventure.</p><div class="tags"><span>World building</span><span>Gameplay</span></div><span class="project-status">Concept & prototype</span></div></article>
-        <article class="project"><div class="project-visual visual-eritho"><div class="ai-ring ring-one"></div><div class="ai-ring ring-two"></div><div class="ai-node">E<span>AI</span></div><span class="visual-tag">LOCAL AI / LAB</span></div><div class="project-info"><div class="project-top"><span class="project-type">AI · PYTHON</span><span class="project-number">03</span></div><h3>ERITHO</h3><p>A local-first personal assistant experiment exploring voice-style interaction and lightweight language models.</p><div class="tags"><span>Python</span><span>Ollama</span><span>Flask</span></div><span class="project-status">Learning project</span></div></article>
-        <article class="project"><div class="project-visual visual-nexos"><div class="os-window"><div class="window-dots">● ● ●</div><div class="window-line"></div><div class="window-line short"></div><div class="window-tile"></div><div class="window-tile second"></div></div><span class="visual-tag">UI / SYSTEM CONCEPT</span></div><div class="project-info"><div class="project-top"><span class="project-type">UI · WEB</span><span class="project-number">04</span></div><h3>NEXOS OS</h3><p>A futuristic interface concept inspired by modern operating systems and liquid-glass visual design.</p><div class="tags"><span>HTML / CSS</span><span>Interface design</span></div><span class="project-status">Design experiment</span></div></article>
-        <article class="project"><div class="project-visual visual-roblox"><div class="roblox-shape shape-one"></div><div class="roblox-shape shape-two"></div><div class="roblox-shape shape-three"></div><span class="visual-tag">GAME CREATION</span></div><div class="project-info"><div class="project-top"><span class="project-type">ROBLOX · GAME DEV</span><span class="project-number">05</span></div><h3>Roblox Game Ideas</h3><p>Experiments and design ideas for immersive worlds, lobbies, loadouts, NPCs, and story-driven gameplay.</p><div class="tags"><span>Roblox Studio</span><span>Lua learning</span></div><span class="project-status">Ongoing exploration</span></div></article>
-        <article class="project"><div class="project-visual visual-server"><div class="server-stack"><i></i><i></i><i></i></div><div class="server-pixel">✦</div><span class="visual-tag">COMMUNITY WORLDS</span></div><div class="project-info"><div class="project-top"><span class="project-type">MINECRAFT · COMMUNITY</span><span class="project-number">06</span></div><h3>Minecraft Server Projects</h3><p>Server concepts and community experiences, including INDIANKRAFT and ZyperMC.</p><div class="tags"><span>Server setup</span><span>Plugins</span><span>Community</span></div><span class="project-status">Project experience</span></div></article>
+    </article>
+
+    <article class="card">
+      <span class="tag">AI · Learning Project</span>
+      <h3>ERITHO</h3>
+      <p>
+        A local-first assistant experiment exploring Python,
+        a simple web interface, and small language models
+        running locally.
+      </p>
+      <div class="card-links">
+        <a href="https://github.com/kartikeya-thakur0709"
+           target="_blank" rel="noopener">
+          GitHub profile ↗
+        </a>
       </div>
-    </section>
-    <section class="about-section" id="about"><div class="about-panel"><div class="about-left"><p class="section-kicker">A BIT ABOUT ME / 02</p><h2>Curiosity is<br>my <span class="gradient-text">starting point.</span></h2><p>I'm based in Nagpur, Maharashtra, India. I enjoy exploring how software works and turning ideas into interactive experiences. My work is a journey of practice—one project, one problem, and one improvement at a time.</p></div><div class="about-right"><div class="about-item"><span class="about-symbol">⌁</span><div><h3>Game Development</h3><p>Gameplay ideas, world design, prototypes, and interactive systems.</p></div></div><div class="about-item"><span class="about-symbol">⌘</span><div><h3>Web Development</h3><p>Responsive interfaces and creative browser-based experiments.</p></div></div><div class="about-item"><span class="about-symbol">◈</span><div><h3>AI & Technology</h3><p>Learning about local AI, automation, and useful digital tools.</p></div></div></div></div></section>
-    <section class="contact-section" id="contact"><p class="section-kicker">LET'S CONNECT / 03</p><h2>Have an idea?<br><span class="gradient-text">Let's build it.</span></h2><p class="contact-copy">I'm always interested in learning, collaborating, and sharing projects with other creators.</p><a class="button button-primary" href="https://github.com/kartikeyathakur" target="_blank" rel="noopener noreferrer">Find me on GitHub <span>↗</span></a><p class="contact-hint">Add your verified social links and contact email here after publishing.</p></section>
-  </main>
-  <footer><a class="brand" href="#home"><span class="brand-mark">KT</span><span>KARTIKEYA<span class="brand-muted">.DEV</span></span></a><span>Designed & built as a personal portfolio.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
-  <script src="script.js"></script>
+    </article>
+
+    <article class="card">
+      <span class="tag">UI · Concept</span>
+      <h3>NEXOS OS</h3>
+      <p>
+        A futuristic operating-system interface concept inspired
+        by glass-like panels and cyberpunk visual design.
+      </p>
+      <div class="card-links">
+        <a href="https://github.com/kartikeya-thakur0709"
+           target="_blank" rel="noopener">
+          GitHub profile ↗
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="wrap" id="skills">
+  <div class="head">
+    <h2>Tools & interests</h2>
+    <p>Technologies and areas I'm exploring.</p>
+  </div>
+
+  <div class="skills">
+    <span>HTML & CSS</span>
+    <span>JavaScript</span>
+    <span>Python</span>
+    <span>Git & GitHub</span>
+    <span>Game Development</span>
+    <span>3D Experiences</span>
+    <span>AI & Local Models</span>
+    <span>UI Design</span>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="card contact">
+    <div class="eyebrow">Let's connect</div>
+    <h2>Have an idea?</h2>
+
+    <p>
+      Visit my GitHub profile to explore my code,
+      follow project progress, or connect.
+    </p>
+
+    <a class="btn primary"
+       href="https://github.com/kartikeya-thakur0709"
+       target="_blank" rel="noopener">
+      Visit GitHub ↗
+    </a>
+
+    <a class="btn"
+       href="https://www.instagram.com/kartikeya_thakur0709"
+       target="_blank" rel="noopener noreferrer"
+       style="margin-left:10px">
+      Instagram ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Kartikeya Thakur</span>
+    <span>Built with curiosity.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
 </body>
 </html>
